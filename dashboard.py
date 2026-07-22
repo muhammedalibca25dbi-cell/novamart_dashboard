@@ -10,7 +10,12 @@ st.set_page_config(page_title="Sales Explorer Dashboard", layout="wide")
 
 # Load Data
 DATA_PATH = Path(__file__).with_name("cleaned_orders.csv")
-df = pd.read_csv(r"C:\Users\Scalefusion admin\Downloads\streamlit data\cleaned_orders.csv")
+
+if not DATA_PATH.exists():
+    st.error(f"Data file not found: {DATA_PATH}")
+    st.stop()
+
+df = pd.read_csv(DATA_PATH)
 
 # Convert date column
 df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
